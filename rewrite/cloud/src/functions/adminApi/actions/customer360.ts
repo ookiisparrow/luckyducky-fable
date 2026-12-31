@@ -3,7 +3,7 @@ import { COLLECTIONS, ERR } from '@ldrw/shared'
 import { isDocMissing, str } from '../../../kit'
 import { assembleCustomer360 } from '../customer360/orchestrator'
 
-// 客户360 只读查询：按 openid 聚合该客人全貌（订单/激活…经 provider registry·铁律三）。
+// 客户360 只读查询：按 openid 聚合该客人全貌（订单/激活…经 provider registry）。
 // 越权面（坐席批量读他人数据·根因#3）双闸，均在 index.ts 分发处集中收口（本 action 不自己碰审计/能力）：
 //   ① 能力闸 ACTION_CAPS['getCustomer360']='customer:view'·分发前校验 caps；
 //   ② 强制留痕：FORCE_AUDIT 含 getCustomer360·分发后经 kit/audit 记痕（shouldAudit 跳 ^get·本 action 破例）。

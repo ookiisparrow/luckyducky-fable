@@ -1,4 +1,4 @@
-// 客户360 板块统一接口（架构规范铁律三·provider 模式）：每个板块实现本接口、注册到 registry，
+// 客户360 板块统一接口：每个板块实现本接口、注册到 registry，
 // getCustomer360 编排器只遍历 registry、不认识任何具体板块——加/删/改一个面板只动对应 provider、核心零改。
 export interface CustomerPanelProvider {
   /** 板块唯一键（feature-flag 覆盖 config.csModules.modules[key]·审计/前端按它认面板） */
