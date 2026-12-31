@@ -32,12 +32,8 @@ type AtomicSequence = {
 
 type AtomicRoute = {
   line?: string
-  businessLib?: string
-  emotionAlways?: boolean
-  emotionLibBySignal?: Record<string, string>
   gate?: { recentOrderRequiredForBusiness?: boolean; noOrderSequence?: string }
   sequences?: { withOrderShort?: string }
-  styleDefault?: string
 }
 
 type AtomicAssets = {
@@ -140,19 +136,6 @@ function stepBubbles(step: AtomicStep, rand: () => number): string[] {
   return out
 }
 
-function withEmotionAlways(seq: AtomicSequence, steps: AtomicStep[]): AtomicStep[] {
-  const route = assets.route
-  if (!route.emotionAlways) return steps
-  if (seq.requiresRecentOrder === false) return steps
-  if (steps.some((s) => String(s.lib || '').startsWith('gate/'))) return steps
-  const emoLib =
-    (route.emotionLibBySignal && (route.emotionLibBySignal.surprise || route.emotionLibBySignal.default)) || ''
-  if (!emoLib || isRetiredLib(emoLib)) return steps
-  const first = steps[0]
-  if (first && String(first.lib || '').startsWith('emotion/')) return steps
-  return [{ lib: emoLib, pick: 'random_one' }, ...steps]
-}
-
 function groupByPriority(items: Array<{ priority: number; text: string }>): Array<{ priority: number; texts: string[] }> {
   const out: Array<{ priority: number; texts: string[] }> = []
   for (const it of items) {
@@ -203,7 +186,7 @@ export function playSequence(id: string, rand: () => number = Math.random, ctx: 
   const seq = assets.sequences[id]
   if (!seq || !seq.steps) return []
   const items: Array<{ priority: number; text: string }> = []
-  for (const raw of withEmotionAlways(seq, seq.steps)) {
+  for (const raw of seq.steps) {
     if (!stepApplies(raw, ctx)) continue
     if (isRetiredLib(raw.lib) || isRetiredLib(raw.orLib || '')) continue
     const step = resolveStep(raw, rand)
